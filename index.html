@@ -174,6 +174,10 @@
         body[data-page-mode="true"] #tetherbook-section.page-active #tetherbook-hud-ring,
         body[data-page-mode="true"] #tetherbook-section.page-active #tetherbook-reveal-copy { opacity: 1 !important; transform: none !important; }
         body[data-page-mode="true"] .div-panel.page-active { display: block !important; }
+        /* Keep division headings clear of the fixed header on phones */
+        body[data-page-mode="true"] #ecosystem-section.page-active { padding-top: 6rem; }
+        header nav a { white-space: nowrap; }
+        @media (max-width: 1279px) { header nav a.studios-nav { display: none; } }
         .page-coming-soon { margin: 1rem auto 1.5rem; max-width: 80rem; padding: .9rem 1.2rem; border: 1px solid rgba(250,204,21,.45); border-radius: 1rem; background: rgba(234,179,8,.1); color: #fde68a; text-align: center; font-size: .75rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
         /* Phones & tablets: same look, far cheaper compositing (blur is the #1 cause of lag) */
         @media (max-width: 767px), (pointer: coarse) {
@@ -218,6 +222,7 @@
                     <a href="#" onclick="navigatePage('neonverse'); return false" class="hover:text-white transition-colors">The Neonverse</a>
                     <a href="#" onclick="navigatePage('comics'); return false" class="hover:text-white transition-colors">Neon Comics</a>
                     <a href="#" onclick="navigatePage('divisions'); return false" class="hover:text-white transition-colors">Divisions</a>
+                    <a href="#" onclick="navigatePage('studios'); return false" class="studios-nav hover:text-white transition-colors">Golden Age of Studios</a>
                 </nav>
                 <button onclick="openContactModal()" class="dynamic-btn px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl text-xs sm:text-sm tracking-wide">
                     Investor & Press
@@ -737,7 +742,7 @@
                         <span class="text-xs font-tech font-bold tracking-widest uppercase text-yellow-400">Artificial Intelligence Research & Open Source</span>
                         <h3 class="font-display text-2xl sm:text-4xl font-black text-white mt-1 flex items-center gap-3">
                             Golden Age AI
-                            <span class="px-3 py-1 rounded-full bg-yellow-400 text-black text-xs font-tech font-black tracking-wider">BETA • v0.2.0</span>
+                            <span class="px-3 py-1 rounded-full bg-yellow-400 text-black text-xs font-tech font-black tracking-wider">BETA • v0.2.2</span>
                         </h3>
                     </div>
                     <span class="text-xs font-tech text-yellow-300 px-4 py-2 rounded-full bg-yellow-500/10 border border-yellow-400/35">Public Beta Release Available</span>
@@ -745,9 +750,9 @@
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                     <div class="lg:col-span-7 space-y-4">
-                        <h4 class="font-display text-2xl font-bold text-yellow-300">Golden Age AI 0.2.0 — A Smarter, More Personal Workspace</h4>
+                        <h4 class="font-display text-2xl font-bold text-yellow-300">Golden Age AI 0.2.2 — Live Answers and More Search</h4>
                         <p class="text-sm sm:text-base text-gray-300 leading-relaxed">
-                            Version 0.2.0 introduces a more capable and polished Golden Age AI experience. Chat naturally with the new voice chat feature, focus with Study Mode, and keep your work organized with the Folder Organizer. Explore the refreshed interface, alongside a range of performance, stability, and usability improvements.
+                            Version 0.2.2 brings new live answers, more search buttons, knowledge packs and a round of fixes to Golden Age AI.
                         </p>
                         <div class="p-4 rounded-2xl bg-black/90 border border-yellow-500/30 font-tech text-xs text-yellow-200 break-all">
                             Repository: <span class="text-yellow-400">https://github.com/goldenage-interactive/goldenage-ai</span>
@@ -765,11 +770,10 @@
                     <div class="lg:col-span-5 p-6 rounded-2xl bg-black/90 border border-yellow-500/30 space-y-3">
                         <div class="text-xs font-tech font-bold text-yellow-400 uppercase tracking-widest">Beta Release Highlights</div>
                         <ul class="space-y-2.5 text-xs sm:text-sm text-gray-300">
-                            <li class="flex items-start gap-2"><span class="text-yellow-400">◆</span><span><strong class="text-yellow-200">Voice Chat</strong> — Talk with Golden Age AI using voice conversations.</span></li>
-                            <li class="flex items-start gap-2"><span class="text-yellow-400">◆</span><span><strong class="text-yellow-200">Study Mode</strong> — A focused learning experience for studying and understanding topics.</span></li>
-                            <li class="flex items-start gap-2"><span class="text-yellow-400">◆</span><span><strong class="text-yellow-200">Folder Organizer</strong> — Keep chats and projects neatly organized.</span></li>
-                            <li class="flex items-start gap-2"><span class="text-yellow-400">◆</span><span><strong class="text-yellow-200">New Look</strong> — A refreshed, cleaner interface.</span></li>
-                            <li class="flex items-start gap-2"><span class="text-yellow-400">◆</span><span><strong class="text-yellow-200">Improvements</strong> — General performance, stability, and usability refinements.</span></li>
+                            <li class="flex items-start gap-2"><span class="text-yellow-400">◆</span><span>New live answers</span></li>
+                            <li class="flex items-start gap-2"><span class="text-yellow-400">◆</span><span>More search buttons</span></li>
+                            <li class="flex items-start gap-2"><span class="text-yellow-400">◆</span><span>Knowledge packs</span></li>
+                            <li class="flex items-start gap-2"><span class="text-yellow-400">◆</span><span>Fixes</span></li>
                         </ul>
                     </div>
                 </div>
@@ -887,6 +891,7 @@
                 <button onclick="navigatePage('ai')" class="hover:text-yellow-400 transition-colors">Golden Age AI (Beta)</button>
                 <button onclick="navigatePage('antimalvare')" class="hover:text-yellow-400 transition-colors">Golden AntiMalvare 2K</button>
                 <button onclick="navigatePage('kids')" class="hover:text-yellow-400 transition-colors">Kids' Entertainment</button>
+                <button onclick="navigatePage('studios')" class="hover:text-yellow-400 transition-colors">Golden Age of Studios</button>
             </div>
             <div class="text-xs text-gray-500">© 2026 Golden Age Interactive Inc. All Rights Reserved.</div>
         </div>
@@ -925,6 +930,7 @@
                         <option>Golden Age AI (Beta)</option>
                         <option>Golden AntiMalvare 2K</option>
                         <option>Kids' Entertainment — Coloring Book</option>
+                        <option>Golden Age of Studios (Beta Coming Soon)</option>
                     </select>
                 </div>
                 <div>
