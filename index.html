@@ -924,6 +924,45 @@
         <!-- ===================================================================== -->
         
 
+        <!-- GOLDEN AGE NEWS: sends the address to apps-script/subscribe.gs -->
+        <section id="news-section" aria-label="Subscribe to Golden Age News" class="py-24 px-4 sm:px-6">
+            <div id="news-card" class="max-w-2xl mx-auto dynamic-card rounded-3xl p-8 sm:p-12 text-center space-y-5">
+                <h2 class="font-display text-2xl sm:text-4xl font-black text-white">Subscribe to <span class="text-yellow-400">Golden Age News</span></h2>
+                <p class="text-sm sm:text-base text-gray-300">Get an e-mail when there is a new update from Golden Age Interactive.</p>
+                <form id="news-form" class="flex flex-col sm:flex-row gap-3">
+                    <input type="email" name="email" required maxlength="120" autocomplete="email" placeholder="you@example.com" aria-label="E-mail address" class="flex-1 min-w-0 px-4 py-3 rounded-xl bg-black/90 border border-yellow-500/30 text-white text-sm">
+                    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+                    <button type="submit" class="dynamic-btn px-6 py-3 rounded-xl text-sm">Subscribe</button>
+                </form>
+                <p id="news-status" role="status" class="text-sm text-yellow-300"></p>
+            </div>
+        </section>
+        <script>
+        (function () {
+            var NEWS_ENDPOINT = ''; // Apps Script web app URL ending in /exec
+            var form = document.getElementById('news-form'), status = document.getElementById('news-status');
+            var button = form.querySelector('button');
+            if (!NEWS_ENDPOINT) {
+                button.disabled = true; button.textContent = 'Opening Soon'; button.style.opacity = '.6';
+            }
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                if (!NEWS_ENDPOINT) return;
+                button.disabled = true; status.textContent = 'Sending...';
+                fetch(NEWS_ENDPOINT, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(form)) })
+                    .then(function () { status.textContent = 'Check your inbox to confirm your subscription.'; form.reset(); })
+                    .catch(function () { status.textContent = 'Something went wrong. Please try again.'; })
+                    .then(function () { button.disabled = false; });
+            });
+            var card = document.getElementById('news-card');
+            if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                card.style.cssText = 'opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s';
+                new IntersectionObserver(function (entries, watch) {
+                    if (entries[0].isIntersecting) { card.style.opacity = 1; card.style.transform = 'none'; watch.disconnect(); }
+                }).observe(card);
+            }
+        })();
+        </script>
     </main>
 
     <!-- GLOBAL CORPORATE FOOTER -->
