@@ -955,6 +955,7 @@
                 Join our Discord
             </a>
         </div>
+        <p class="mt-8 text-center text-sm font-bold text-yellow-300">❄ Happy New Year 2027 from Golden Age Interactive ❄</p>
     </footer>
 
     <!-- INVESTOR & PRESS MODAL -->
@@ -1526,6 +1527,56 @@
                 box.classList.remove('flex');
             }, 3400);
         }
+    </script>
+<!-- NEW YEAR THEME: delete this block and the footer greeting to remove it -->
+    <style>
+        #snow-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 30; pointer-events: none; }
+        header::after {
+            content: ""; position: absolute; left: 0; right: 0; bottom: -9px; height: 12px; pointer-events: none;
+            background:
+                radial-gradient(circle at 12px 6px, #ff3b4e 3.5px, rgba(255,59,78,.35) 5px, transparent 7px) 0 0 / 96px 12px,
+                radial-gradient(circle at 44px 6px, #ffd54a 3.5px, rgba(255,213,74,.35) 5px, transparent 7px) 0 0 / 96px 12px,
+                radial-gradient(circle at 76px 6px, #3ee07a 3.5px, rgba(62,224,122,.35) 5px, transparent 7px) 0 0 / 96px 12px;
+            animation: xmas-twinkle 1.6s ease-in-out infinite alternate;
+        }
+        @keyframes xmas-twinkle { from { opacity: .45; } to { opacity: 1; } }
+        @media (prefers-reduced-motion: reduce) { header::after { animation: none; } }
+    </style>
+    <canvas id="snow-canvas" aria-hidden="true"></canvas>
+    <script>
+    (function () {
+        var c = document.getElementById('snow-canvas'), x = c.getContext('2d');
+        var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var w = 0, h = 0, flakes = [], last = 0;
+        function flake(y) {
+            var r = 0.8 + Math.random() * 2.4;
+            return { x: Math.random() * w, y: y, r: r, v: 18 + r * 14, p: Math.random() * 6.28, a: 0.35 + Math.random() * 0.45 };
+        }
+        function draw(t) {
+            var dt = Math.min((t - last) / 1000, 0.05); last = t;
+            x.clearRect(0, 0, w, h); x.fillStyle = '#fff';
+            flakes.forEach(function (f, i) {
+                f.y += f.v * dt; f.p += dt; f.x += Math.sin(f.p) * 12 * dt;
+                if (f.y > h + f.r) flakes[i] = f = flake(-f.r);
+                x.globalAlpha = f.a; x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.2832); x.fill();
+            });
+            if (!still) requestAnimationFrame(draw);
+        }
+        function size() {
+            var d = Math.min(window.devicePixelRatio || 1, 2);
+            var nw = c.clientWidth, nh = c.clientHeight, widthChanged = nw !== w;
+            w = nw; h = nh; c.width = w * d; c.height = h * d; x.setTransform(d, 0, 0, d, 0, 0);
+            if (widthChanged) {
+                flakes = [];
+                var n = Math.min(160, Math.round(w / 9));
+                for (var i = 0; i < n; i++) flakes.push(flake(Math.random() * h));
+            }
+            if (still) draw(last);
+        }
+        window.addEventListener('resize', size);
+        size();
+        if (!still) requestAnimationFrame(draw);
+    })();
     </script>
 </body>
 </html>
