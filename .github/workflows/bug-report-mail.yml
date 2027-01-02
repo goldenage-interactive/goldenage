@@ -1,0 +1,40 @@
+name: Bug report mail
+
+on:
+  issues:
+    types: [opened]
+
+permissions: {}
+
+jobs:
+  mail:
+    if: startsWith(github.event.issue.title, '[Bug]')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send the report by e-mail
+        env:
+          MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}
+          MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
+          BUG_MAIL_TO: ${{ secrets.BUG_MAIL_TO }}
+          # Issue text is written by strangers: pass it as data, never inside the script
+          TITLE: ${{ github.event.issue.title }}
+          BODY: ${{ github.event.issue.body }}
+          LINK: ${{ github.event.issue.html_url }}
+          AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          python3 - <<'PY'
+          import os, smtplib
+          from email.message import EmailMessage
+          e = os.environ
+          missing = [k for k in ('MAIL_USERNAME', 'MAIL_PASSWORD', 'BUG_MAIL_TO') if not e.get(k)]
+          if missing:
+              raise SystemExit('Missing repository secrets: ' + ', '.join(missing))
+          m = EmailMessage()
+          m['Subject'] = ' '.join(e['TITLE'].split())[:200]
+          m['From'] = e['MAIL_USERNAME']
+          m['To'] = e['BUG_MAIL_TO']
+          m.set_content(f"{e['BODY']}\n\nReported by: {e['AUTHOR']}\n{e['LINK']}")
+          with smtplib.SMTP_SSL('smtp.gmail.com', 465, timeout=30) as s:
+              s.login(e['MAIL_USERNAME'], e['MAIL_PASSWORD'])
+              s.send_message(m)
+          PY

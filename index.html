@@ -927,7 +927,7 @@
     </main>
 
     <!-- GLOBAL CORPORATE FOOTER -->
-    <footer class="relative z-10 border-t dynamic-border bg-black/95 py-12 px-4 sm:px-6 lg:px-8">
+    <footer class="relative z-10 border-t dynamic-border bg-black/95 py-12 px-4 sm:px-6 lg:px-8" style="padding-bottom: 5rem;">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
             <div class="flex items-center gap-3">
                 <img style="height:48px;width:auto;aspect-ratio:615/252;object-fit:contain" src="assets/logo.png" alt="Golden Age Interactive" class="h-12 w-auto" loading="lazy" decoding="async">
@@ -1578,7 +1578,31 @@
         if (!still) requestAnimationFrame(draw);
     })();
     </script>
-</body>
+<!-- REPORT BUG: opens a pre-filled GitHub issue; .github/workflows/bug-report-mail.yml mails it -->
+    <a id="report-bug" href="https://github.com/goldenage-interactive/goldenage/issues/new?title=%5BBug%5D%20" target="_blank" rel="noopener noreferrer" aria-label="Report a bug"
+       class="fixed z-40 flex items-center gap-2 px-4 py-2.5 rounded-full bg-black/90 border border-yellow-400/40 text-yellow-300 text-xs font-bold hover:bg-yellow-500/10 transition-all" style="left: 1rem; bottom: 1rem;">
+        <span aria-hidden="true">🐞</span><span>Report Bug</span>
+    </a>
+    <script>
+    (function () {
+        var link = document.getElementById('report-bug');
+        function fill() {
+            var section = document.querySelector('main > section.page-active');
+            var panel = Array.prototype.filter.call(document.querySelectorAll('.div-panel'), function (e) { return e.offsetParent; })[0];
+            var where = section ? section.id : 'home';
+            if (panel && where === 'ecosystem-section') where = panel.id;
+            var body = 'What happened?\n\n\nWhat did you expect?\n\n\n---\nPage: ' + where +
+                '\nScreen: ' + window.innerWidth + 'x' + window.innerHeight +
+                '\nBrowser: ' + navigator.userAgent +
+                '\n\nThis report is public. Please do not include personal information.';
+            link.href = 'https://github.com/goldenage-interactive/goldenage/issues/new?title=' +
+                encodeURIComponent('[Bug] ') + '&body=' + encodeURIComponent(body);
+        }
+        link.addEventListener('pointerdown', fill);
+        link.addEventListener('click', fill);
+    })();
+    </script>
+    </body>
 </html>
 
 
