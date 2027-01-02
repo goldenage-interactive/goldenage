@@ -950,7 +950,7 @@
                 if (!NEWS_ENDPOINT) return;
                 button.disabled = true; status.textContent = 'Sending...';
                 fetch(NEWS_ENDPOINT, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(form)) })
-                    .then(function () { status.textContent = 'Check your inbox to confirm your subscription.'; form.reset(); })
+                    .then(function () { status.textContent = 'Check your inbox (and your spam folder) to confirm your subscription.'; form.reset(); })
                     .catch(function () { status.textContent = 'Something went wrong. Please try again.'; })
                     .then(function () { button.disabled = false; });
             });
